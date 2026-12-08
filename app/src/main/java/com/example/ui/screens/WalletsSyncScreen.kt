@@ -267,7 +267,7 @@ fun WalletsSyncScreen(
                 )
             }
         } else {
-            items(state.accounts, key = { it.id }) { account ->
+            items(state.accounts, key = { "account_${it.id}" }) { account ->
                 AccountDetailCard(
                     account = account,
                     hideBalance = state.settings.hideBalance,
@@ -409,7 +409,7 @@ fun WalletsSyncScreen(
                     }
                 }
             }
-            items(state.syncLogs.take(15), key = { it.id }) { log ->
+            items(state.syncLogs.take(15), key = { "sync_log_${it.id}" }) { log ->
                 val dotColor = when (log.status) {
                     "SUCCESS" -> financeColors.income
                     "ERROR" -> financeColors.expense
