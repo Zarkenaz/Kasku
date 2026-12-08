@@ -20,6 +20,13 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    val admobAppId = System.getenv("ADMOB_APP_ID")?.takeIf { it.isNotBlank() }
+      ?: "ca-app-pub-3940256099942544~3347511713"
+    val admobBannerUnitId = System.getenv("ADMOB_BANNER_UNIT_ID")?.takeIf { it.isNotBlank() }
+      ?: "ca-app-pub-3940256099942544/9214589741"
+    manifestPlaceholders["admobAppId"] = admobAppId
+    buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"$admobBannerUnitId\"")
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -120,6 +127,7 @@ dependencies {
   // implementation(libs.logging.interceptor)
   // implementation(libs.moshi.kotlin)
   // implementation(libs.okhttp)
+  implementation(libs.play.services.ads)
   // implementation(libs.play.services.location)
   // implementation(libs.retrofit)
   testImplementation(libs.androidx.compose.ui.test.junit4)

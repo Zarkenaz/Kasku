@@ -13,10 +13,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
@@ -72,6 +74,7 @@ import com.example.data.local.TransactionEntity
 import com.example.ui.AppTab
 import com.example.ui.BudgetProgressItem
 import com.example.ui.KasKuViewModel
+import com.example.ui.components.AdMobBanner
 import com.example.ui.dialogs.AccountFormSheet
 import com.example.ui.dialogs.BudgetFormSheet
 import com.example.ui.dialogs.ConfirmDeleteDialog
@@ -408,7 +411,10 @@ private fun KasKuApp(viewModel: KasKuViewModel) {
                         modifier = Modifier.weight(1f),
                         contentWindowInsets = WindowInsets.safeDrawing,
                         snackbarHost = { SnackbarHost(snackbarHostState) },
-                        containerColor = MaterialTheme.colorScheme.background
+                        containerColor = MaterialTheme.colorScheme.background,
+                        bottomBar = {
+                            AdMobBanner(modifier = Modifier.navigationBarsPadding())
+                        }
                     ) { innerPadding ->
                         contentBody(Modifier.padding(innerPadding))
                     }
@@ -436,31 +442,34 @@ private fun KasKuApp(viewModel: KasKuViewModel) {
                         }
                     },
                     bottomBar = {
-                        NavigationBar(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            tonalElevation = 2.dp
-                        ) {
-                            navDestinations.forEach { dest ->
-                                val selected = currentTab == dest.tab
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = { currentTab = dest.tab },
-                                    icon = {
-                                        Icon(
-                                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                            contentDescription = stringResource(dest.labelRes)
-                                        )
-                                    },
-                                    label = {
-                                        Text(
-                                            text = stringResource(dest.labelRes),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    },
-                                    modifier = Modifier.testTag(dest.tag)
-                                )
+                        Column {
+                            AdMobBanner()
+                            NavigationBar(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                tonalElevation = 2.dp
+                            ) {
+                                navDestinations.forEach { dest ->
+                                    val selected = currentTab == dest.tab
+                                    NavigationBarItem(
+                                        selected = selected,
+                                        onClick = { currentTab = dest.tab },
+                                        icon = {
+                                            Icon(
+                                                imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                                                contentDescription = stringResource(dest.labelRes)
+                                            )
+                                        },
+                                        label = {
+                                            Text(
+                                                text = stringResource(dest.labelRes),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        },
+                                        modifier = Modifier.testTag(dest.tag)
+                                    )
+                                }
                             }
                         }
                     }
