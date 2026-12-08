@@ -1,0 +1,6 @@
+{
+  "name": "KasKu",
+  "description": "Aplikasi catatan keuangan pribadi lokal dengan integrasi dompet digital dan rekening bank, sinkronisasi otomatis notifikasi real-time, analisis pengeluaran bulanan, dan notifikasi batas anggaran tanpa login Google.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

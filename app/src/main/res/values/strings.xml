@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">KasKu</string>
+    <string name="notification_listener_label">KasKu Auto-Sync Transaksi</string>
+    <string name="notif_channel_budget_name">Peringatan Batas Anggaran</string>
+    <string name="notif_channel_budget_desc">Notifikasi saat pengeluaran mendekati atau melebihi batas anggaran bulanan.</string>
+    <string name="notif_channel_sync_name">Sinkronisasi Transaksi Otomatis</string>
+    <string name="notif_channel_sync_desc">Pemberitahuan saat transaksi baru terdeteksi dari dompet digital atau bank.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_transactions">Transaksi</string>
+    <string name="nav_analytics">Analisis</string>
+    <string name="nav_budget">Anggaran</string>
+    <string name="nav_wallets">Dompet</string>
+
+    <!-- Common -->
+    <string name="action_add">Tambah</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_sync_now">Sinkronkan</string>
+    <string name="action_import_csv">Impor CSV</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_enable">Aktifkan</string>
+    <string name="action_see_all">Lihat Semua</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_toggle_balance">Tampilkan atau sembunyikan saldo</string>
+    <string name="cd_add_transaction">Tambah transaksi baru</string>
+    <string name="cd_prev_month">Bulan sebelumnya</string>
+    <string name="cd_next_month">Bulan berikutnya</string>
+    <string name="cd_search">Cari transaksi</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+    <string name="cd_sync_status">Status sinkronisasi otomatis</string>
+    <string name="cd_notification_bell">Notifikasi anggaran</string>
+    <string name="cd_delete_item">Hapus item</string>
+    <string name="cd_edit_item">Ubah item</string>
+</resources>
